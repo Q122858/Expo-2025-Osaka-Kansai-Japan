@@ -1,6 +1,20 @@
-# Expo-2025-Osaka-Kansai-Japan
-Semi-automatic download venue introduction
+# 大阪世博展館資訊自動抓取工具 (Expo 2025 Pavilion Scraper)
 
-技術：
-Python
-requests, BeautifulSoup
+這個專案是一個半自動化的資料擷取腳本，用於快速收集並整理 2025 年大阪關西世博會各展館的基礎資訊。
+
+## 🚀 專案亮點與解決的問題
+* **動態內容處理：** 使用 Selenium 的 JavaScript 執行功能 (`execute_script`)，解決目標網頁動態載入（Infinite Scroll 或點擊載入）的問題，確保能抓取完整的展館列表。
+* **資料結構化：** 將爬取到的非結構化網頁文字（如展館名稱、展期、位置等）提取並存入 Python Dictionary 中，方便後續的資料處理與分析。
+* **穩定的爬取策略：** 實作適當的等待機制 (`time.sleep` 或 `WebDriverWait`)，避免因頻繁請求而遭到目標網站封鎖或發生載入錯誤。
+
+## 🛠 使用技術 (Tech Stack)
+* **程式語言：** Python
+* **動態網頁自動化：** Selenium (模擬點擊與頁面滾動)
+* **資料結構：** Python Dictionary (儲存與組織抓取到的資料)
+
+## ⚙️ 運作流程
+1.  Selenium 模擬使用者進入世博會官方地圖網頁。
+2.  透過迴圈與 XPATH 定位，逐一展開並點擊展館列表。
+3.  使用 JavaScript 語法強制滾動頁面 (`scrollIntoView`)，確保元素可見。
+4.  擷取展館的「區域」、「名稱」、「展期」與「時間」，並存入 Dictionary。
+5.  返回上一頁，繼續下一個展館的資料抓取。
